@@ -38,7 +38,11 @@ This document is the source of truth for building **Galactic Explorers** , a 2 t
 
 Map layout (each [ ] is one square). Columns are lettered A to E from the left and rows are numbered 1 to 5 from the top, so the top square is C1 and the center square is C3. 
 
-[ ] [ ] [ ] [ ] [ ] [ ] [ ] [ ] [ ] [ ] [ ] [ ] [ ] 
+        [ ] 
+    [ ] [ ] [ ]
+[ ] [ ] [ ] [ ] [ ]
+    [ ] [ ] [ ]
+        [ ] 
 
 Each civilization has a **starting region** of 5 squares in a plus shape. The center square C3 belongs to all four regions, and the squares B2, D2, B4 and D4 each belong to two regions. 
 
@@ -78,8 +82,8 @@ Each civilization has a **starting region** of 5 squares in a plus shape. The ce
 |**Breakthrough**|A tech/progress token. Spent on ship-type upgrades and various<br>alien missions. Gained from alien civilizations (for example The<br>Ancients, Technological aliens).**[OPEN]**the full list of sources is not<br>defined.|
 |**Cargo**|Goods carried in Cargo modules. Collected at Mining Operations or<br>certain alien locations, deposited at the homeworld or other<br>Mining Operations, and sold for Wealth.|
 |**Colonial Detachment**|Ground troops carried in Colonist modules. Used to silence ground-<br>to-space weapons and to colonize. Replenished only at your<br>homeworld unless a rule says otherwise.|
-|**Hull Space**|The total capacity of a hull (Destroyer 10, Battleship 18,<br>Dreadnought 24), spent on modules and components.|
-|**Hull Points**|The amount of Hull Space that a single module or component uses.<br>Example: a Destroyer has 10 Hull Space. A Warp Drive uses 4 Hull<br>Points, which leaves 6 Hull Points free for other modules and<br>components. See Section 6.|
+|**Hull Space**|The total capacity of a hull (Destroyer 10, Battleship 18,<br>Dreadnought 24 (Advanced Dreadnought has 30)), spent on modules and components.|
+|**Hull Points**|The amount of Hull Space that a single module or component uses. When taking damage, each module can take damage equal to its Hull Points. Modules that have damage equal to their Hull Space are considered inoperable and don't function. <br>Example: a Destroyer has 10 Hull Space. A Warp Drive uses 4 Hull<br>Points, which leaves 6 Hull Points free for other modules and<br>components. See Section 6.|
 |**Fly dark**|Move without revealing yourself.|
 |**Ping**|Broadcast your square to every player, explore it on your own map<br>layer, and see what every map layer has explored at that square.<br>Only you see this. You also see all other ships in that square<br>(Section 2).|
 |**Faction Fleet**|A player's combat force, which can appear as an ally or enemy<br>through effects such as the Colossal Space Battle.|
@@ -182,16 +186,15 @@ A ship is a hull plus modules. Each module or component uses some of the hull's 
 
 ### **6.1 Hull Types** 
 
-|Hull|Hull Space|Wealth upgrade bonus|
+|Hull|Hull Space|Base Cost|Advanced Upgrade Cost|Advanced Upgrade|
 |---|---|---|
-|Destroyer|10|May be upgraded via Wealth to gain one extra movement after<br>using FTL movement.|
-|Battleship|18|May be upgraded via Wealth to carry one additional Crew|
-|||Member of a type already on the ship.|
-|Dreadnought|24|May be upgraded via Wealth to gain 6 extra Hull Points.|
+|Destroyer|10|5|1 Breakthrough and 5 Wealth|Gain one extra movement after<br>using a Warp Drive.|
+|Battleship|18|9|1 Breakthrough and 5 Wealth|Allows you to carry 1 additional Crew Member of each type.|
+|Dreadnought|24|12|1 Breakthrough and 5 Wealth|Gain 6 extra Hull Space.|
 
 
 
-- **Upgrade cost:** a hull-type upgrade costs the **Wealth cost = half the ship's Hull Space** . Separately, "upgrading a ship type" costs **1 Breakthrough and 5 Wealth** and applies only to that ship, not to all ships, so it is lost if the ship is destroyed. **[OPEN]** The two upgrade-cost statements overlap and need clarification: is the hull-type upgrade the same as the "ship type" upgrade? 
+- **Upgrade cost:** upgrading a ship type costs **1 Breakthrough and 5 Wealth** and unlocks that ship's advanced upgrade for the player for the rest of the game. This means that if a player unlocks the Advanced Destroyer, every Destroyer they control from that point on has its Advanced Upgrade. 
 
 - **Repair to full health:** 1 Wealth (Destroyer), 2 (Battleship), 3 (Dreadnought). 
 
@@ -213,14 +216,8 @@ A ship is a hull plus modules. Each module or component uses some of the hull's 
 
 |Weapon|Cost|Rules|
 |---|---|---|
-|Torpedo|4|Fires first. If shields arepenetrated,the firer chooses where damage|
-
-
-
-|Weapon|Cost|Rules|
-|---|---|---|
-|||is assigned. Can be intercepted by a Laser that rolls**5 or 6**on its d6.|
-|Laser|2|Fires normally. Can intercept torpedoes (roll of 5 or 6). Deals**half**<br>**damage to shields**.|
+|Torpedo|4|Fires first. If the target ship has no operable shields or every shield module on the target ship cannot absorb any more damage, you (as the attacker) may choose where damage is assigned.|
+|Laser|2|Fires normally. Every laser module can intercept (nullify) one torpedo hit on a roll of 5 or 6. Deals**half**<br>**damage to shields**.|
 |Railgun|4|Fires normally. Deals**double damage to shielded ships**.|
 |Nano Swarm|4|Obtained from The Fallen. Spend Cargo to amplify (Section 11.1).|
 
@@ -252,23 +249,17 @@ Crew modules cost Hull Space (the cost is 2 for the standard ones).
 |---|---|---|
 |Distinguished Diplomat|2|Gain 1 Wealth whenever you contact an Alien Location<br>peacefully (no combat). Also gain 1 Wealth whenever you<br>complete a mission.|
 |Ace Pilot|2|**Launch Fighter:**may fire first and choose where damage is<br>assigned, counting as a Laser weapon. The module is<br>considered damaged if an enemy Laser rolls 4 or more.|
-|Veteran Warrior|2|Can silence a ground-to-space Railgun without spending<br>anyColonial Detachment,regardless of the world's|
-
-
-
-|Crew|Cost|Effect|
-|---|---|---|
-|||Colonial Detachment level.|
+|Veteran Warrior|2|Can silence a ground-to-space Railgun without spending<br>any Colonial Detachment,regardless of the world's Colonial Detachment level.|
 |Wealthy Merchant|2|Gain 1 additional Wealth whenever you sell any Cargo.<br>Refitting costs 1 less in total (must pay at least 1).|
 |Pirate Captain|2|You may ally with Pirates during combat. Pirates do not<br>attack you, so combat against them is not mandatory.|
 |Maverick Archeologist|2|At Ancient Dead Alien locations, may spend 2<br>Breakthroughs to gain the Ancient Gatecrasher Drive. Also<br>deals 1d6 extra damage (with one weapon) when fighting<br>the Star Eater or the Automatic Defence System.|
 |Befriended Alien|2|Cannot be bought except at Alien Locations. Its effect<br>depends on which civilization it came from (below).|
-|**Befriended Alien variant**<br>Variant|**s:**<br>Effect||
+**Befriended Alien variant**<br>|Variant|Effect||
 |Fallen|Your projectil|ie weapons deal 1 extra damage.|
-|Devolved|**Launch Board**<br>equal to a d6<br>your oppone<br>exact formula|**ing Party:**may fire first and bypass Shields, dealing damage<br>roll based on your Colonial Detachment value compared to<br>nt's. You cannot choose where damage is assigned.**[OPEN]**<br>.|
-|Aggressive|Torpedoes fir|ie again on a roll of 6 or more.|
-|Peaceful|Treat as an ai|dditional Cargo space.|
-|Technological|Gain 2 Wealt  i|h every time you gain 1 Breakthrough.|
+|Devolved|**Launch Boarding Party:**Your opponent rolls a d6. Deal damage that bypasses Shields equal to your Colonial Detachment minus your opponent's d6 roll.|
+|Aggressive|Torpedoes roll another d6 on a roll of 6 or more.|
+|Peaceful|Functions the same a Cargo space module.|
+|Technological|Gain 2 Wealth every time you gain 1 Breakthrough.|
 
 
 
@@ -357,7 +348,7 @@ a. **Black Hole:** if you have the Ace Pilot, you can move 1 extra space when us
 
 b. **Ancient Gateway:** allows Gate Drive in this system. 
 
-c. **Supernova:** a supernova is about to detonate. If you reveal your location and the system contains anything else, you may **evacuate** it, gaining 2 Wealth for everything in the system. If you evacuate, everything in this system and one adjacent system of your choice is destroyed, unless it has Shields +6. You gain no Wealth for Cargo destroyed this way, and no Renown. If you do not evacuate, the Supernova detonates on the next player who is revealed in this system unless they have Shields +3 or an "Advanced Destroyer" **[OPEN]** (undefined). 
+c. **Supernova:** a supernova is about to detonate. If you reveal your location and the system contains anything else, you may **evacuate** it, gaining 2 Wealth for everything in the system. If you evacuate, everything in this system and one adjacent system of your choice is destroyed, unless it has an operable Shields module. You gain no Wealth for Cargo destroyed this way, and no Renown. If you do not evacuate, the Supernova detonates on the next player who is revealed in this system unless they have  an operable Shields module or an "Advanced Destroyer". 
 
 d. **Nebula:** if someone's scan would reveal you while you are flying dark, you may choose to remain hidden. 
 
@@ -476,7 +467,7 @@ Common to all alive civilizations: **"Conquer Civilization"** gives the conquero
 
 - _Enter effect (scan by Hull Space):_ 
 
-   - Destroyer (<6 per notes): tractor beam. Pay 2 Wealth or be detained a turn. With the Destroyer breakthrough you may escape to an adjacent system. 
+   - Destroyer (<6 per notes): tractor beam. Pay 2 Wealth or be detained a turn. With the Advanced Destroyer you may escape to an adjacent system. 
 
    - Battleship (<10): you receive the Galactic Terror mission. 
 
@@ -492,7 +483,7 @@ Common to all alive civilizations: **"Conquer Civilization"** gives the conquero
 
 - _Conquer:_ as Aggressive. Win a battle on one of their worlds, gain their abstract homeworld, and conquering the homeworld conquers the civilization. 
 
-- _Defense:_ planet: Battleship (1 Adamantium Armor, 1 Laser, 1 Virus Bomb, Shields +13, Warp Drive). Homeworld: Dreadnought + Ground-to-Space (Level 3) (2 Adamantium Armor, Shields +13, 1 Virus Bomb, 1 Railgun, 1 Ace Pilot, 1 Warp Drive). 
+- _Defense:_ planet: Battleship (1 Adamantium Armor, 1 Laser, 1 Virus Bomb, Shields +26, Warp Drive). Homeworld: Dreadnought + Ground-to-Space (Level 3) (2 Adamantium Armor, Shields +26, 1 Virus Bomb, 1 Railgun, 1 Ace Pilot, 1 Warp Drive). 
 
 ## **12. The Star Eater (Boss)** 
 
@@ -564,7 +555,7 @@ Spawned by the Technological alien "Galactic Terror" mission (the next Special L
 
 7. **Overlapping upgrade costs** (hull-type upgrade versus "upgrading a ship type"). 
 
-8. **Missing tiers:** Shields +3, Shields +13, "Advanced Destroyer." 
+8. 
 
 9. **Technological scan thresholds** do not match hull sizes. 
 
@@ -583,6 +574,8 @@ Spawned by the Technological alien "Galactic Terror" mission (the next Special L
 16. **Merchant limit:** global or per Mining Operation. 
 
 17. **Maneuvers** (turn off all systems, jump behind them, turn to attack first): define or cut. 
+
+18. You can always choose where damage is assigned when your ship takes damage unless specified otherwise.
 
 ### **15.2 Recommended build order** 
 

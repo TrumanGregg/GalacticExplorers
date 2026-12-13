@@ -16,6 +16,10 @@ var players: Dictionary = {}
 var ships: Dictionary = {}
 var is_over: bool = false
 var winner_id: int = -1
+## Who chose to ping in the current Movement Phase (rules 4.1):
+## player_id -> destination square. Filled by ping_declared events, read by
+## the PingExplorationPhase (Step 4c), cleared when a Movement Phase begins.
+var pending_pings: Dictionary = {}
 
 
 ## All player ids in sorted order (stable iteration rule).

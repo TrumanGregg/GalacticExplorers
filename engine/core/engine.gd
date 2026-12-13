@@ -35,6 +35,7 @@ func _init(seed_value: int = 0) -> void:
 	context.state = state
 	context.event_log = event_log
 	context.bus = bus
+	context.policies = DefaultPolicies.new()
 	card_factory = SystemCardFactory.new(rng, SystemCardData.deck_entries())
 
 

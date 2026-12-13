@@ -8,3 +8,5 @@ var rng: GameRng
 var state: GameState
 var event_log: EventLog
 var bus: EventBus
+## The swappable [OPEN]-rule policies (Step 4: adjacency, layer ownership).
+var policies: DefaultPolicies

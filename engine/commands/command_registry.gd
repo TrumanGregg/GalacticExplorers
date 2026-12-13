@@ -7,6 +7,7 @@ extends RefCounted
 const COMMANDS := {
 	&"setup": preload("res://engine/commands/setup_command.gd"),
 	&"pass": preload("res://engine/commands/pass_command.gd"),
+	&"move": preload("res://engine/commands/move_command.gd"),
 }
 
 
