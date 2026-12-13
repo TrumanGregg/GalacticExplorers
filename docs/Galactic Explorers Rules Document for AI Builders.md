@@ -244,8 +244,6 @@ A ship is a hull plus modules. Each module or component uses some of the hull's 
 
 
 
-- **[OPEN]** Alien presets reference Shields +13, and the Supernova references Shields +3. Neither is in the shield table. Suggested default: add +3 and +13 as shield tiers with costs to be set by the designer. 
-
 ### **6.6 Crew Members (only 1 of each type per ship)** 
 
 Crew modules cost Hull Space (the cost is 2 for the standard ones). 
