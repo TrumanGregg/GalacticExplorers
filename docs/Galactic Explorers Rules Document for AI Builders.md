@@ -38,11 +38,14 @@ This document is the source of truth for building **Galactic Explorers** , a 2 t
 
 Map layout (each [ ] is one square). Columns are lettered A to E from the left and rows are numbered 1 to 5 from the top, so the top square is C1 and the center square is C3. 
 
-        [ ] 
-    [ ] [ ] [ ]
-[ ] [ ] [ ] [ ] [ ]
-    [ ] [ ] [ ]
-        [ ] 
+```text
+     A   B   C   D   E
+1           [ ]
+2       [ ] [ ] [ ]
+3   [ ] [ ] [ ] [ ] [ ]
+4       [ ] [ ] [ ]
+5           [ ]
+```
 
 Each civilization has a **starting region** of 5 squares in a plus shape. The center square C3 belongs to all four regions, and the squares B2, D2, B4 and D4 each belong to two regions. 
 
