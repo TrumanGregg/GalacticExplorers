@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ModuleData" load_steps=2]
+
+[ext_resource type="Script" path="res://data/module_data.gd" id="1_mod"]
+
+[resource]
+script = ExtResource("1_mod")
+id = &"shields_plus_13"
+display_name = "Shields +13"
+description = "Absorbs the first 13 damage you take. Lasers deal half damage to this value (rounded down). [OPEN] Suggested default tier (rules 6.5); cost pending the designer."
+kind = &"shield"
+hull_points = 4
+behavior_id = &"shield"
+config_flag = &"extended_shield_tiers"
+shield_points = 13

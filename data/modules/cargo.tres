@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ModuleData" load_steps=2]
+
+[ext_resource type="Script" path="res://data/module_data.gd" id="1_mod"]
+
+[resource]
+script = ExtResource("1_mod")
+id = &"cargo"
+display_name = "Cargo"
+description = "Holds one Cargo per module. Load at designated locations (Mining Operations, certain Alien locations)."
+kind = &"storage"
+hull_points = 4
+behavior_id = &"cargo"

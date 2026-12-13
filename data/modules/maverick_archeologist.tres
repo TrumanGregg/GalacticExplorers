@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ModuleData" load_steps=2]
+
+[ext_resource type="Script" path="res://data/module_data.gd" id="1_mod"]
+
+[resource]
+script = ExtResource("1_mod")
+id = &"maverick_archeologist"
+display_name = "Maverick Archeologist"
+description = "At Ancient Dead Alien locations, may spend 2 Breakthroughs to gain the Ancient Gatecrasher Drive. Also deals 1d6 extra damage (with one weapon) when fighting the Star Eater or the Automatic Defence System."
+kind = &"crew"
+hull_points = 2
+behavior_id = &"maverick_archeologist"

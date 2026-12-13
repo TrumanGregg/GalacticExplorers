@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="GameConfig" load_steps=2]
+
+[ext_resource type="Script" path="res://data/game_config.gd" id="1_cfg"]
+
+[resource]
+script = ExtResource("1_cfg")
+hull_space_doubled = false
+extended_shield_tiers = true

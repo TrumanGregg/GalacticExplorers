@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="HullData" load_steps=2]
+
+[ext_resource type="Script" path="res://data/hull_data.gd" id="1_hull"]
+
+[resource]
+script = ExtResource("1_hull")
+id = &"destroyer"
+display_name = "Destroyer"
+hull_space = 10
+repair_cost = 1
+upgrade_note = "May be upgraded via Wealth to gain one extra movement after using FTL movement."

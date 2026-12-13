@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="HullData" load_steps=2]
+
+[ext_resource type="Script" path="res://data/hull_data.gd" id="1_hull"]
+
+[resource]
+script = ExtResource("1_hull")
+id = &"battleship"
+display_name = "Battleship"
+hull_space = 18
+repair_cost = 2
+upgrade_note = "May be upgraded via Wealth to carry one additional Crew member of a type already on the ship."

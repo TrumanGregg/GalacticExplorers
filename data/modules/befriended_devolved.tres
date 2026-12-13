@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ModuleData" load_steps=2]
+
+[ext_resource type="Script" path="res://data/module_data.gd" id="1_mod"]
+
+[resource]
+script = ExtResource("1_mod")
+id = &"befriended_devolved"
+display_name = "Befriended Devolved"
+description = "Launch Boarding Party: may fire first and bypass Shields, dealing damage equal to a d6 roll based on your Colonial Detachment value compared to your opponent's. You cannot choose where damage is assigned. [OPEN] Exact formula pending the designer."
+kind = &"crew"
+hull_points = 2
+behavior_id = &"befriended_devolved"

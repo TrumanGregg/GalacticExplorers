@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ModuleData" load_steps=2]
+
+[ext_resource type="Script" path="res://data/module_data.gd" id="1_mod"]
+
+[resource]
+script = ExtResource("1_mod")
+id = &"passive_sensors"
+display_name = "Passive Sensors"
+description = "When pinging, reveals all ships in this system."
+kind = &"sensor"
+hull_points = 0
+behavior_id = &"passive_sensors"
+sensor_range = 1

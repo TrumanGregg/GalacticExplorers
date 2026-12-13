@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="HullData" load_steps=2]
+
+[ext_resource type="Script" path="res://data/hull_data.gd" id="1_hull"]
+
+[resource]
+script = ExtResource("1_hull")
+id = &"dreadnought"
+display_name = "Dreadnought"
+hull_space = 24
+repair_cost = 3
+upgrade_note = "May be upgraded via Wealth to gain 6 extra Hull Points."

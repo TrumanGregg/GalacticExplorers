@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ModuleData" load_steps=2]
+
+[ext_resource type="Script" path="res://data/module_data.gd" id="1_mod"]
+
+[resource]
+script = ExtResource("1_mod")
+id = &"warp_drive"
+display_name = "Warp Drive"
+description = "Move 1 to a system adjacent to the current one."
+kind = &"drive"
+hull_points = 4
+behavior_id = &"warp"

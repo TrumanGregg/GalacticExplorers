@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ModuleData" load_steps=2]
+
+[ext_resource type="Script" path="res://data/module_data.gd" id="1_mod"]
+
+[resource]
+script = ExtResource("1_mod")
+id = &"ace_pilot"
+display_name = "Ace Pilot"
+description = "Launch Fighter: may fire first and choose where damage is assigned, counting as a Laser weapon. The module is considered damaged if an enemy Laser rolls 4 or more."
+kind = &"crew"
+hull_points = 2
+behavior_id = &"ace_pilot"

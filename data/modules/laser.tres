@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ModuleData" load_steps=2]
+
+[ext_resource type="Script" path="res://data/module_data.gd" id="1_mod"]
+
+[resource]
+script = ExtResource("1_mod")
+id = &"laser"
+display_name = "Laser"
+description = "Fires normally. Can intercept torpedoes (roll of 5 or 6). Deals half damage to shields."
+kind = &"weapon"
+hull_points = 2
+behavior_id = &"laser"

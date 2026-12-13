@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ModuleData" load_steps=2]
+
+[ext_resource type="Script" path="res://data/module_data.gd" id="1_mod"]
+
+[resource]
+script = ExtResource("1_mod")
+id = &"active_sensors"
+display_name = "Active Sensors"
+description = "When pinging, reveals all ships in this system and all adjacent systems. You still explore only the current system, if it is unexplored."
+kind = &"sensor"
+hull_points = 2
+behavior_id = &"active_sensors"
+sensor_range = 2
