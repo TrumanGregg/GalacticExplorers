@@ -14,6 +14,8 @@ extends RefCounted
 var id: int
 var owner_id: int
 var square: Vector2i
+## Square this ship started the turn on (set from the ship_moved "from").
+var previous_square: Vector2i = Vector2i(-1, -1)
 ## "player" or the preset's kind ("pirate", "merchant" — rules 7.1).
 ## Preset ships are ships from data, not subclasses (design doc 4.8).
 var ship_kind: StringName = &"player"

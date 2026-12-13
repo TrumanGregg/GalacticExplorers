@@ -16,6 +16,9 @@ var state: GameState
 var event_log: EventLog
 var bus: EventBus
 var context: EngineContext
+## The shared system card deck (rules §8). Phases that explore squares
+## (setup, ping) draw from it.
+var card_factory: SystemCardFactory
 
 var _current_phase: Phase
 var _event_seq: int = 0
@@ -32,6 +35,7 @@ func _init(seed_value: int = 0) -> void:
 	context.state = state
 	context.event_log = event_log
 	context.bus = bus
+	card_factory = SystemCardFactory.new(rng, SystemCardData.deck_entries())
 
 
 func add_player(player_id: int, name: String = "") -> PlayerState:

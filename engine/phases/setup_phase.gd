@@ -4,10 +4,10 @@ extends Phase
 ## homeworld square (rules doc default: chosen secretly and simultaneously;
 ## the ship starts on the homeworld).
 ##
-## NOTE: the player_set_up event currently carries the civ privately along
-## with the square. Civilization choice is public in the rules, so when the
-## civ data lands in Step 7 this is split into a public civ event and a
-## private homeworld event.
+## The homeworld square is explored on the player's own map layer at setup
+## (rules §2): a homeworld card, not a deck draw. Civ choice is public
+## (civ_chosen); the square stays private (player_set_up, audience = the
+## player).
 
 
 func _init() -> void:
@@ -21,6 +21,7 @@ func accept(state: GameState, cmd: Command) -> SpecResult:
 		GameNotOverSpec.new(),
 		PlayerExistsSpec.new(),
 		PlayerNotSetUpSpec.new(),
+		HomeworldInRegionSpec.new(),
 	]).check(_ctx, cmd)
 	if not result.is_ok:
 		return result
@@ -32,12 +33,34 @@ func resolve(state: GameState, _ctx: EngineContext) -> Array[GameEvent]:
 	var events: Array[GameEvent] = []
 	for pid in pending_player_ids():
 		var cmd: SetupCommand = _pending[pid]
+		# Civ choice is public (rules §10); the homeworld square stays
+		# private (rules doc suggested default). The homeworld square is
+		# explored on this player's layer at setup (rules §2) — no card is
+		# drawn from the deck for it.
+		events.append(
+			GameEvent.new(&"civ_chosen")
+			.with_data({
+				"player_id": pid,
+				"civ": String(cmd.civ),
+			})
+		)
 		events.append(
 			GameEvent.new(&"player_set_up")
 			.with_data({
 				"player_id": pid,
 				"civ": cmd.civ,
 				"square": cmd.homeworld_square,
+			})
+			.with_audience([pid])
+		)
+		var hw_card := SystemCard.new(&"homeworld")
+		hw_card.data["civ"] = String(cmd.civ)
+		events.append(
+			GameEvent.new(&"square_explored")
+			.with_data({
+				"player_id": pid,
+				"square": MapData.square_id(cmd.homeworld_square),
+				"card": hw_card.to_dict(),
 			})
 			.with_audience([pid])
 		)

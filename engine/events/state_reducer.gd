@@ -14,7 +14,10 @@ static func apply(state: GameState, ev: GameEvent) -> void:
 			p.homeworld_square = ev.data["square"]
 			p.is_set_up = true
 		&"ship_moved":
-			state.ships[ev.data["ship_id"]].square = ev.data["to"]
+			var mover: Ship = state.ships[ev.data["ship_id"]]
+			if ev.data.has("from"):
+				mover.previous_square = ev.data["from"]
+			mover.square = ev.data["to"]
 		&"wealth_gained":
 			state.players[ev.data["player_id"]].wealth += int(ev.data["amount"])
 		&"renown_gained":
@@ -28,6 +31,31 @@ static func apply(state: GameState, ev: GameEvent) -> void:
 		&"game_won":
 			state.is_over = true
 			state.winner_id = int(ev.data["winner_id"])
+		# -- map / hidden information (Step 4) --
+		&"civ_chosen":
+			state.players[ev.data["player_id"]].civ = StringName(ev.data["civ"])
+		&"square_explored":
+			var owner: PlayerState = state.players[ev.data["player_id"]]
+			var square: String = ev.data["square"]
+			var cards: Array = owner.map_layer.get(square, [])
+			cards.append(SystemCard.from_dict(ev.data["card"]))
+			owner.map_layer[square] = cards
+		&"cross_layer_revealed":
+			var pinger: PlayerState = state.players[ev.data["player_id"]]
+			for entry in ev.data["entries"]:
+				var other: int = int(entry["player_id"])
+				var views: Dictionary = pinger.other_layer_views.get(other, {})
+				views[String(entry["square"])] = SystemCard.from_dict(entry["card"])
+				pinger.other_layer_views[other] = views
+		&"ships_revealed":
+			var pinger2: PlayerState = state.players[ev.data["player_id"]]
+			for s in ev.data["ships"]:
+				pinger2.known_ships[int(s["ship_id"])] = s["square"]
+		&"location_broadcast":
+			var square: Vector2i = ev.data["square"]
+			var ship_id: int = int(ev.data["ship_id"])
+			for pid in state.players:
+				state.players[pid].known_ships[ship_id] = square
 		# -- combat (Step 3): the pipeline emits, the reducer applies. --
 		# Record-only events: the state they change is already reflected
 		# by the state-changing events below; these exist for logs, UI

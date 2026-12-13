@@ -3,7 +3,9 @@ extends RefCounted
 ## The one authoritative state of a game: players, ships, round and phase.
 ##
 ## It is plain data only; the rules that change it live in phases, combat
-## and the StateReducer. Per-player map layers arrive in Step 4.
+## and the StateReducer. Per-player map layers and ship knowledge live on
+## each PlayerState (Step 4); the hidden per-player view is built by the
+## Projection.
 
 
 var round_number: int = 0

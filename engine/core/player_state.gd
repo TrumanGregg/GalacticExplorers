@@ -15,6 +15,15 @@ var renown: int = 0
 var breakthrus: int = 0
 ## Square of this player's homeworld (secret per the rules doc default).
 var homeworld_square: Vector2i = Vector2i(-1, -1)
+## This player's map layer (rules §2): square id ("C3") -> the SystemCards
+## explored there. One entry per explored area; "explore deeper" appends.
+var map_layer: Dictionary = {}
+## What this player has seen on OTHER players' layers via pings:
+## player_id -> {square id -> SystemCard}.
+var other_layer_views: Dictionary = {}
+## What this player knows about ship positions: ship_id -> square. Filled by
+## own broadcasts, pings and the setup of one's own ship.
+var known_ships: Dictionary = {}
 var is_set_up: bool = false
 var is_alive: bool = true
 
