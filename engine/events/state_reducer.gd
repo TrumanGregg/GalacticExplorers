@@ -28,5 +28,45 @@ static func apply(state: GameState, ev: GameEvent) -> void:
 		&"game_won":
 			state.is_over = true
 			state.winner_id = int(ev.data["winner_id"])
+		# -- combat (Step 3): the pipeline emits, the reducer applies. --
+		# Record-only events: the state they change is already reflected
+		# by the state-changing events below; these exist for logs, UI
+		# and replay narration.
+		&"combat_started":
+			pass
+		&"torpedo_fired":
+			pass
+		&"intercept_roll":
+			pass
+		&"weapon_fired":
+			pass
+		# Removal from the map / rebuy is Phase 6; nothing to apply yet.
+		&"ship_destroyed":
+			pass
+		&"combat_ended":
+			pass
+		&"shield_absorbed":
+			var mods: Array = ev.data["modules"]
+			for m in mods:
+				var ship: Ship = state.ships[int(m["ship_id"])]
+				ship.modules[int(m["module_index"])].damage += int(m["absorbed"])
+		&"module_damaged":
+			var ship: Ship = state.ships[ev.data["ship_id"]]
+			var inst: ModuleInstance = ship.modules[int(ev.data["module_index"])]
+			inst.damage += int(ev.data["damage_added"])
+			if bool(ev.data["destroyed"]):
+				# Rules 7.3: all the cargo / detachments are destroyed
+				# with the module.
+				inst.cargo = maxi(0, inst.cargo - int(ev.data["cargo_lost"]))
+				inst.detachments = maxi(0, inst.detachments - int(ev.data["detachments_lost"]))
+		&"cargo_spent":
+			var ship: Ship = state.ships[ev.data["ship_id"]]
+			var left := int(ev.data["amount"])
+			for inst in ship.modules:
+				if left <= 0:
+					break
+				var take := mini(left, inst.cargo)
+				inst.cargo -= take
+				left -= take
 		_:
 			push_error("StateReducer: unhandled event type '%s'." % String(ev.type))

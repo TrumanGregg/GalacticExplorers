@@ -14,6 +14,9 @@ extends RefCounted
 var id: int
 var owner_id: int
 var square: Vector2i
+## "player" or the preset's kind ("pirate", "merchant" — rules 7.1).
+## Preset ships are ships from data, not subclasses (design doc 4.8).
+var ship_kind: StringName = &"player"
 var hull: HullData
 var modules: Array[ModuleInstance] = []
 

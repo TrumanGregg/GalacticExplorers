@@ -25,3 +25,12 @@ func is_operable() -> bool:
 	if data.hull_points == 0:
 		return damage == 0
 	return damage < data.hull_points
+
+
+## Would the module be damaged at the given TOTAL damage? A pure check
+## for the combat ledger, which computes post-combat damage without
+## mutating instances during resolve(). Same threshold as is_operable().
+func is_damaged_now(damage_value: int) -> bool:
+	if data.hull_points == 0:
+		return damage_value >= 1
+	return damage_value >= data.hull_points
