@@ -2,3 +2,6 @@
 .godot/
 *.translation
 /android/
+
+# Scratch / agent work area
+/.scratch/

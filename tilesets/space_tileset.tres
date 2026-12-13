@@ -1,0 +1,13 @@
+[gd_resource type="TileSet" format=3 uid="uid://b7icgaod73mqc"]
+
+[ext_resource type="Texture2D" uid="uid://bdat13aqwj7rc" path="res://space/space.png" id="1_67uii"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_u7ybw"]
+resource_name = "Square Space"
+texture = ExtResource("1_67uii")
+texture_region_size = Vector2i(256, 256)
+0:0/0 = 0
+
+[resource]
+tile_size = Vector2i(256, 256)
+sources/0 = SubResource("TileSetAtlasSource_u7ybw")

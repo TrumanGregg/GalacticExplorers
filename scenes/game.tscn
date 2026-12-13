@@ -1,0 +1,10 @@
+[gd_scene format=4 uid="uid://jx2qb07xfb5j"]
+
+[ext_resource type="TileSet" uid="uid://b7icgaod73mqc" path="res://tilesets/space_tileset.tres" id="1_uwrxv"]
+
+[node name="TileMapLayer" type="TileMapLayer" unique_id=672492675]
+tile_map_data = PackedByteArray("AAACAP//AAAAAAAAAAACAP7/AAAAAAAAAAACAP3/AAAAAAAAAAACAPz/AAAAAAAAAAACAPv/AAAAAAAAAAAAAP3/AAAAAAAAAAABAP3/AAAAAAAAAAADAP3/AAAAAAAAAAAEAP3/AAAAAAAAAAADAP7/AAAAAAAAAAABAP7/AAAAAAAAAAABAPz/AAAAAAAAAAADAPz/AAAAAAAAAAA=")
+tile_set = ExtResource("1_uwrxv")
+rendering_quadrant_size = 256
+
+[node name="Game" type="Node2D" parent="." unique_id=2079829124]
